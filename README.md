@@ -1,4 +1,4 @@
-# ❄︎ WinterIsComing ❄︎
+# ❄︎ SnowTheme ❄︎
 
 A little snowfall for your desktop, on Mac and Windows ☃️
 
@@ -17,9 +17,9 @@ Works on macOS 12 (Monterey) or newer, on both Apple silicon (M1/M2/M3/M4) and I
 ### Option 1: Download the app (easiest, no coding)
 
 1. Go to the **[Releases page](https://github.com/Helipandya/snow-theme/releases/latest)**.
-2. Under **Assets**, download **`WinterIsComing-mac-v1.1.zip`** (not the "Source code" files).
-3. Double-click the zip to unzip it. You'll get **WinterIsComing.app**.
-4. Drag **WinterIsComing.app** into your **Applications** folder.
+2. Under **Assets**, download **`SnowTheme-mac-v1.1.zip`** (not the "Source code" files).
+3. Double-click the zip to unzip it. You'll get **SnowTheme.app**.
+4. Drag **SnowTheme.app** into your **Applications** folder.
 5. Open it. A **❄︎** icon appears in the menu bar at the top of your screen, and it starts snowing.
 
 **"Apple could not verify…" / "can't be opened" the first time?**
@@ -29,7 +29,7 @@ The app isn't signed with a paid Apple developer account, so macOS is careful th
 - Or paste this into **Terminal** and press Enter, then open the app again:
 
   ```bash
-  xattr -dr com.apple.quarantine /Applications/WinterIsComing.app
+  xattr -dr com.apple.quarantine /Applications/SnowTheme.app
   ```
 
 ### Option 2: Build it yourself from this repo
@@ -63,20 +63,20 @@ zsh make_app.sh 1.1
 ```
 
 ```bash
-cp -R dist/WinterIsComing.app /Applications/
+cp -R dist/SnowTheme.app /Applications/
 ```
 
 ```bash
-open /Applications/WinterIsComing.app
+open /Applications/SnowTheme.app
 ```
 
 ### Snow on the Dock too (optional)
 
-Open **System Settings → Privacy & Security → Accessibility** and switch on **WinterIsComing**. Then quit and reopen the app from the ❄︎ menu.
+Open **System Settings → Privacy & Security → Accessibility** and switch on **SnowTheme**. Then quit and reopen the app from the ❄︎ menu.
 
 ### Start it automatically (optional)
 
-**System Settings → General → Login Items → +** and pick **WinterIsComing**.
+**System Settings → General → Login Items → +** and pick **SnowTheme**.
 
 ---
 
@@ -86,7 +86,7 @@ Windows 10 or 11.
 
 ### Option 1: Download the app
 
-If there's a Windows zip on the **[Releases page](https://github.com/Helipandya/snow-theme/releases)**, download it, unzip it and open **`WinterIsComing.exe`**.
+If there's a Windows zip on the **[Releases page](https://github.com/Helipandya/snow-theme/releases)**, download it, unzip it and open **`SnowTheme.exe`**.
 If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 
 ### Option 2: Run it from this repo
@@ -142,14 +142,14 @@ Don't worry, the app never connects to the internet, and all of its code is righ
 
 ## 🎨 Make it yours
 
-Every setting lives at the top of `WinterIsComing.swift` (Mac) and `windows/Program.cs` (Windows): how much snow falls, how fast, how big a snowball can grow. Change a number and run `zsh build.sh` again.
+Every setting lives at the top of `SnowTheme.swift` (Mac) and `windows/Program.cs` (Windows): how much snow falls, how fast, how big a snowball can grow. Change a number and run `zsh build.sh` again.
 
 ## 📁 What's in here
 
 ```
-WinterIsComing.swift   the whole Mac app (one file)
+SnowTheme.swift   the whole Mac app (one file)
 build.sh               build and run it on Mac
-make_app.sh            package it as WinterIsComing.app + a zip
+make_app.sh            package it as SnowTheme.app + a zip
 windows/               the Windows version (C# / .NET 8)
 assets/icon.png        the app icon
 ```

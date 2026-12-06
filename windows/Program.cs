@@ -1,4 +1,4 @@
-// WinterIsComing for Windows — snow on your desktop.
+// SnowTheme for Windows — snow on your desktop.
 // Snow piles up on top of windows and on the taskbar, and flies off when you drag a window.
 // Roll snowballs by sliding the mouse over the snow, push them, carry them, stack three into a snowman,
 // and hang fairy lights on your windows.
@@ -15,7 +15,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace WinterIsComing;
+namespace SnowTheme;
 
 // MARK: - Settings (feel free to tweak)
 
@@ -1380,7 +1380,7 @@ static unsafe class Program
     static float mouseX, mouseY;              // logical pixels
     static readonly Dictionary<string, string> settings = new();
     static readonly string settingsPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WinterIsComing", "settings.txt");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SnowTheme", "settings.txt");
     static readonly List<Win> found = new();
     static readonly StringBuilder clsName = new(64);
 
@@ -1398,7 +1398,7 @@ static unsafe class Program
             lpfnWndProc = Marshal.GetFunctionPointerForDelegate(wndProc),
             hInstance = inst,
             hCursor = LoadCursorW(IntPtr.Zero, (IntPtr)32512),
-            lpszClassName = "WinterIsComingWnd",
+            lpszClassName = "SnowThemeWnd",
         };
         RegisterClassExW(ref wc);
 
@@ -1406,10 +1406,10 @@ static unsafe class Program
         bh = GetSystemMetrics(1);   // SM_CYSCREEN
         // Transparent, click-through, always on top, never takes focus, not in Alt+Tab
         overlay = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-                                  "WinterIsComingWnd", "WinterIsComing", WS_POPUP, 0, 0, bw, bh,
+                                  "SnowThemeWnd", "SnowTheme", WS_POPUP, 0, 0, bw, bh,
                                   IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
         // A hidden window that owns the tray icon and its menu
-        tray = CreateWindowExW(WS_EX_TOOLWINDOW, "WinterIsComingWnd", "WinterIsComing tray", WS_POPUP, 0, 0, 0, 0,
+        tray = CreateWindowExW(WS_EX_TOOLWINDOW, "SnowThemeWnd", "SnowTheme tray", WS_POPUP, 0, 0, 0, 0,
                                IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
 
         uint dpi = GetDpiForWindow(overlay);
@@ -1550,7 +1550,7 @@ static unsafe class Program
         if (!on) SetCursor(arrowCursor);
     }
 
-    // MARK: Settings (a tiny key=value file in %APPDATA%\WinterIsComing)
+    // MARK: Settings (a tiny key=value file in %APPDATA%\SnowTheme)
 
     static void LoadSettings()
     {
@@ -1593,7 +1593,7 @@ static unsafe class Program
             "•  Make snow fly: drag a window\n" +
             "•  Hang fairy lights: tray icon → Fairy lights\n\n" +
             "Find everything under the ❄ icon in the system tray (bottom right; click ^ if you don't see it).";
-        MessageBoxW(IntPtr.Zero, text, "Welcome to WinterIsComing ❄", MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+        MessageBoxW(IntPtr.Zero, text, "Welcome to SnowTheme ❄", MB_OK | MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
     }
 
     // MARK: Windows on screen
@@ -1674,7 +1674,7 @@ static unsafe class Program
     {
         cbSize = (uint)Marshal.SizeOf<NOTIFYICONDATAW>(),
         hWnd = tray, uID = 1, uCallbackMessage = WM_TRAY, hIcon = trayIcon,
-        szTip = "WinterIsComing ❄", szInfo = "", szInfoTitle = "",
+        szTip = "SnowTheme ❄", szInfo = "", szInfoTitle = "",
     };
 
     static void ShowMenu()

@@ -1,21 +1,21 @@
 #!/bin/zsh
-# Package WinterIsComing into a double-clickable Mac app + a zip ready for GitHub Releases.
+# Package SnowTheme into a double-clickable Mac app + a zip ready for GitHub Releases.
 # Usage: zsh make_app.sh [version]        e.g.  zsh make_app.sh 1.0
 set -e
 cd "$(dirname "$0")"
 
 VERSION="${1:-1.0}"
-APP="dist/WinterIsComing.app"
-ZIP="dist/WinterIsComing-mac-v${VERSION}.zip"
+APP="dist/SnowTheme.app"
+ZIP="dist/SnowTheme-mac-v${VERSION}.zip"
 
-echo "❄︎ Building WinterIsComing ${VERSION}…"
+echo "❄︎ Building SnowTheme ${VERSION}…"
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist/tmp
 
 # 1. Universal binary: runs on both Apple silicon and Intel Macs
-swiftc -O -target arm64-apple-macos12  WinterIsComing.swift -o dist/tmp/WinterIsComing-arm64
-swiftc -O -target x86_64-apple-macos12 WinterIsComing.swift -o dist/tmp/WinterIsComing-x86_64
-lipo -create dist/tmp/WinterIsComing-arm64 dist/tmp/WinterIsComing-x86_64 -output "$APP/Contents/MacOS/WinterIsComing"
+swiftc -O -target arm64-apple-macos12  SnowTheme.swift -o dist/tmp/SnowTheme-arm64
+swiftc -O -target x86_64-apple-macos12 SnowTheme.swift -o dist/tmp/SnowTheme-x86_64
+lipo -create dist/tmp/SnowTheme-arm64 dist/tmp/SnowTheme-x86_64 -output "$APP/Contents/MacOS/SnowTheme"
 
 # 2. App icon (from assets/icon.png)
 ICONSET=dist/tmp/AppIcon.iconset
@@ -32,10 +32,10 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key>               <string>WinterIsComing</string>
-  <key>CFBundleDisplayName</key>        <string>WinterIsComing</string>
-  <key>CFBundleIdentifier</key>         <string>io.github.helipandya.winteriscoming</string>
-  <key>CFBundleExecutable</key>         <string>WinterIsComing</string>
+  <key>CFBundleName</key>               <string>SnowTheme</string>
+  <key>CFBundleDisplayName</key>        <string>SnowTheme</string>
+  <key>CFBundleIdentifier</key>         <string>io.github.helipandya.snowtheme</string>
+  <key>CFBundleExecutable</key>         <string>SnowTheme</string>
   <key>CFBundleIconFile</key>           <string>AppIcon</string>
   <key>CFBundlePackageType</key>        <string>APPL</string>
   <key>CFBundleShortVersionString</key> <string>${VERSION}</string>
